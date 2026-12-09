@@ -30,6 +30,10 @@ Optional:
             - name (optional)
         - preference (required)
         - weeks_of_month (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -41,15 +45,15 @@ EOT
     scan_listener_port_non_tls            = number
     scan_listener_port_tls                = number
     total_container_databases             = number
-    region                                = optional(string)
-    odb_network_id                        = optional(string)
-    odb_network_arn                       = optional(string)
-    license_model                         = optional(string)
     cloud_exadata_infrastructure_arn      = optional(string)
-    description                           = optional(string)
     cloud_exadata_infrastructure_id       = optional(string)
-    tags                                  = optional(map(string))
+    description                           = optional(string)
     is_mtls_enabled_vm_cluster            = optional(bool)
+    license_model                         = optional(string)
+    odb_network_arn                       = optional(string)
+    odb_network_id                        = optional(string)
+    region                                = optional(string)
+    tags                                  = optional(map(string))
     time_zone                             = optional(string)
     maintenance_window = optional(list(object({
       days_of_week = optional(list(object({
@@ -63,6 +67,11 @@ EOT
       preference     = string
       weeks_of_month = optional(set(number))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 

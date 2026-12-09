@@ -9,15 +9,15 @@ resource "aws_odb_cloud_autonomous_vm_cluster" "odb_cloud_autonomous_vm_clusters
   scan_listener_port_non_tls            = each.value.scan_listener_port_non_tls
   scan_listener_port_tls                = each.value.scan_listener_port_tls
   total_container_databases             = each.value.total_container_databases
-  region                                = each.value.region
-  odb_network_id                        = each.value.odb_network_id
-  odb_network_arn                       = each.value.odb_network_arn
-  license_model                         = each.value.license_model
   cloud_exadata_infrastructure_arn      = each.value.cloud_exadata_infrastructure_arn
-  description                           = each.value.description
   cloud_exadata_infrastructure_id       = each.value.cloud_exadata_infrastructure_id
-  tags                                  = each.value.tags
+  description                           = each.value.description
   is_mtls_enabled_vm_cluster            = each.value.is_mtls_enabled_vm_cluster
+  license_model                         = each.value.license_model
+  odb_network_arn                       = each.value.odb_network_arn
+  odb_network_id                        = each.value.odb_network_id
+  region                                = each.value.region
+  tags                                  = each.value.tags
   time_zone                             = each.value.time_zone
 
   dynamic "maintenance_window" {
@@ -39,6 +39,15 @@ resource "aws_odb_cloud_autonomous_vm_cluster" "odb_cloud_autonomous_vm_clusters
       }
       preference     = maintenance_window.value.preference
       weeks_of_month = maintenance_window.value.weeks_of_month
+    }
+  }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
     }
   }
 }
